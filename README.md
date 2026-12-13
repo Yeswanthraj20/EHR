@@ -1,6 +1,7 @@
 # EHR
 
 **BLOCKCHAIN based Multi Factor Authentication for EHR (Electronic Health Record) using Docker Containerization**
+**In the Blockchain integration process the data storage is in SQL database that was a used method then data storage was done with docker only ,use BLOCKCHAIN_INTEGRATION_GUIDE for blockchain setup process alone**
 
 **DOCKER** : Here the storage of EHR data is done using docker (docker desktop) so this app and the containerised files should be in running status for the stored EHR to be read or data be newly added into the docker.This is done so the containerized EHR data can be transfered to avoid data retenduncy .
 
