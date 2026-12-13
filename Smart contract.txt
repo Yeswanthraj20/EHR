@@ -1,0 +1,66 @@
+Deploy using Remix IDE then connect using Metamask Wallet 
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract HealthRecords {
+    struct Patient {
+        uint256 id;
+        uint256 age;
+        string bloodGroup;
+        string diagnosis;
+    }
+
+    // Public mappings for easy testing
+    mapping(uint256 => Patient) public patients;
+    uint256[] public patientIds;
+
+    // Store patient
+    function storesetPatient(
+        uint256 _id,
+        uint256 _age,
+        string memory _bloodGroup,
+        string memory _diagnosis
+    ) public {
+        // Store patient data
+        patients[_id] = Patient({
+            id: _id,
+            age: _age,
+            bloodGroup: _bloodGroup,
+            diagnosis: _diagnosis
+        });
+
+        // Add ID to array only if new
+        bool found = false;
+        for (uint256 i = 0; i < patientIds.length; i++) {
+            if (patientIds[i] == _id) {
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            patientIds.push(_id);
+        }
+    }
+
+    // Retrieve patient - NO REQUIRE, just return data
+    function retrievegetPatient(uint256 _id)
+        public
+        view
+        returns (
+            uint256,
+            uint256,
+            string memory,
+            string memory
+        )
+    {
+        Patient memory p = patients[_id];
+        return (p.id, p.age, p.bloodGroup, p.diagnosis);
+    }
+
+    // Get all patient IDs
+    function retrievegetAllPatientIds() public view returns (uint256[] memory) {
+        return patientIds;
+    }
+}
